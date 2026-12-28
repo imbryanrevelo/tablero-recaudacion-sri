@@ -4,10 +4,10 @@ Tablero web interactivo sobre la recaudación tributaria del Ecuador. Es la vers
 
 ## Páginas
 
-1. **Resumen y metas:** recaudación, meta, cumplimiento, variación anual y periodos de gestión.
-2. **Impuestos:** IVA, Impuesto a la Renta, ICE, ISD, contribuciones temporales; directos e indirectos.
-3. **Territorio y sectores:** provincias, cantones y secciones CIIU (A–U).
-4. **Contribuyentes y estacionalidad:** tipo de contribuyente, grandes contribuyentes, meses y trimestres.
+1. **Resumen y Metas:** recaudación, meta, cumplimiento, variación anual y periodos de gestión.
+2. **Estructura e Impuestos:** IVA, Impuesto a la Renta, ICE, ISD, contribuciones temporales; directos e indirectos.
+3. **Territorio y Sectores:** provincias, cantones y secciones CIIU (A–U).
+4. **Contribuyente y Estacionalidad:** tipo de contribuyente, grandes contribuyentes, meses y trimestres.
 5. **Conciliación:** comparación anual con los totales publicados por el SRI.
 
 ## Datos

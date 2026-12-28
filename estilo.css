@@ -52,7 +52,8 @@ tr.total td{font-weight:600;border-top:2px solid #c3ccd7}
 .calor td{text-align:center;padding:7px 4px}
 .nota{background:#fff;border-radius:8px;padding:12px 16px;font-size:13.5px;margin-bottom:14px}
 .nota p{margin:0 0 6px}.nota p:last-child{margin:0}
-.hitos{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:8px 0}
+.hitos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:14px;font-size:13.5px}
+.hitos div{background:#e5edf6;border-radius:8px;padding:9px 14px}
 .hitos b{color:var(--azul);display:block}
 a{color:var(--pizarra)}
 footer{padding-top:10px;padding-bottom:28px;font-size:13px;color:var(--tinta2)}
@@ -62,3 +63,5 @@ footer{padding-top:10px;padding-bottom:28px;font-size:13px;color:var(--tinta2)}
 @media print{nav,.filtros,details{display:none}}
 .carta.texto>p{font-size:14px;color:var(--tinta);margin:8px 0 0}
 .calor td:first-child{text-align:left;padding-left:10px}
+svg text.ch{font-size:10.5px}
+svg text.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
