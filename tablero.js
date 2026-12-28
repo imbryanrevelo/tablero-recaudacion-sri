@@ -176,9 +176,9 @@ const PAG = {
   <section class="carta"><h3>Recaudación por año y mes</h3><p>Millones de USD. Un tono más oscuro indica mayor recaudación</p><div class="tabla calor">${`<table><thead><tr><th>Año</th>${MES.map(n => `<th style="text-align:center">${n}</th>`).join('')}</tr></thead><tbody>${AN.map((a, j) => `<tr><td>${a}</td>${MES.map((_, k) => `<td style="${col(m[j*12+k])}">${F[max < 1e8 ? 1 : 0].format(m[j*12+k] / 1e6)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}</div></section>
   <div class="nota" style="margin-top:14px"><p><b>Grandes contribuyentes:</b> el SRI informa este dato desde abril de 2021. Los códigos SI, S, G y Q se agrupan como «sí» de forma provisional, porque su significado no está confirmado.</p></div>`; }},
 
-5: {n: 'Auditoría', f: [], v() {
+5: {n: 'Conciliación', f: [], v() {
   const R = D.anual, tot = suma(R.map(r => r.total)), est = suma(R.map(r => r.est)), of = suma(R.map(r => r.oficial)), fil = suma(R.map(r => r.filas));
-  return `<h2>Auditoría y conciliación oficial</h2><div class="kpis">
+  return `<h2>Conciliación oficial</h2><div class="kpis">
     ${kpi('Registros procesados', F[0].format(fil), 'nueve archivos de datos abiertos')}${kpi('Recaudación 2017–2025', mm(tot), 'millones de USD')}
     ${kpi('Cobertura CIIU', pc(est / tot, 2), 'del monto tiene sección válida')}${kpi('Diferencia máxima anual', '0,01 %', 'frente al total de cada informe del SRI')}</div>
   <section class="carta" style="margin-bottom:14px"><h3>Conciliación con los totales publicados</h3><p>Importes en USD. Diferencia = total del tablero menos total oficial</p><div class="tabla">${tabla(['Año','Total del tablero','Total oficial del SRI','Diferencia','Diferencia (%)','Resultado','Fuente'], [...R.map(r => [r.anio, usd(r.total), usd(r.oficial), usd(r.total - r.oficial), nf(4).format((r.total / r.oficial - 1) * 100) + ' %', r.res, `<a href="${esc(r.uOf)}" target="_blank" rel="noopener">${esc(r.fOf)}</a>`]), ['Total', usd(tot), usd(of), usd(tot - of), nf(4).format((tot / of - 1) * 100) + ' %', '', '']], {tx: [5,6], cls: j => j === 9 ? 'total' : ''})}</div></section>
