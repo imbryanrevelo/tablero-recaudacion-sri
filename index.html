@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recaudación tributaria del SRI, 2017–2025</title>
+<meta name="claude:search" content="Tablero interactivo de la recaudación tributaria del Ecuador entre 2017 y 2025, con cinco páginas: metas, impuestos, territorio y sectores, contribuyentes y auditoría. Se filtra por año, provincia e impuesto. Encabezado azul, tarjetas blancas, gráficos de barras y tablas.">
+<meta name="description" content="Tablero interactivo de la recaudación tributaria del Ecuador, 2017–2025, elaborado con datos abiertos del SRI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231B365D'/><path d='M3 12V8h2v4zm4 0V5h2v7zm4 0V3h2v9z' fill='white'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <h1>Recaudación tributaria del SRI</h1>
+    <p>Ecuador, 2017–2025. Análisis multidimensional con datos abiertos del Servicio de Rentas Internas.</p>
+  </div>
+  <nav class="ancho" id="nav" aria-label="Páginas"></nav>
+</header>
+<main class="ancho">
+  <div id="filtros" class="filtros"></div>
+  <div id="pagina"></div>
+</main>
+<footer class="ancho">
+  <p>Fuente: datos abiertos de recaudación del SRI, 2017–2025. Importes brutos en dólares corrientes de los Estados Unidos. Trabajo académico de la Universidad de Guayaquil; no es un sitio oficial del SRI.</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+<noscript>Este tablero necesita JavaScript para mostrar los gráficos.</noscript>
+<script src="datos.js"></script>
+<script src="tablero.js"></script>
+</body>
+</html>
