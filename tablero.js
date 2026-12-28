@@ -112,7 +112,7 @@ const PAG = {
     ${kpi('Cumplimiento de la meta', pc(cum, 2), 'Brecha: ' + sg(r.total - r.meta, mm) + ' millones')}
     ${kpi('Estado', (ok ? '✓ Cumple' : '✕ No cumple'), prov ? 'Provisional: meta de prensa' : 'Recaudación frente a meta', ok ? 'bien' : 'mal')}
     ${a ? kpi('Variación anual', (yoy >= 0 ? '▲ ' : '▼ ') + pc(Math.abs(yoy), 2), 'frente a ' + (E.anio-1), yoy >= 0 ? 'bien' : 'mal') : kpi('Variación anual', '–', 'No hay datos de 2016')}
-    ${kpi('Crecimiento anual compuesto', pc(cagr, 2), '2017–2025, sin descontar inflación')}</div>
+    ${kpi('Crecimiento anual compuesto 2017–2025', pc(cagr, 2), 'sin descontar inflación')}</div>
   <div class="fila">${carta(7, 'Recaudación real y meta por año', 'Millones de USD. Meta de 2017: prensa', w => columnas(w, {titulo: 'Recaudación y meta por año', et: AN, sel: i, rotulos: F[0].format, series: [{n: 'Recaudación', v: R.map(x => x.total/1e6), c: C1, cs: AZ, tipo: 'col'}, {n: 'Meta', v: R.map(x => x.meta/1e6), c: C2, tipo: 'meta'}], extra: j => 'Cumplimiento: ' + pc(R[j].total / R[j].meta, 2)}), '', leyenda([['Recaudación', C1], ['Meta', C2]]))}
   ${carta(5, 'Distancia a la meta', 'Puntos porcentuales por encima o por debajo del 100 %', w => desvio(w, R.map(x => ({a: x.anio, v: (x.total/x.meta-1)*100, t: `${x.anio}\nCumplimiento: ${pc(x.total/x.meta, 2)}\n${x.total >= x.meta ? 'Cumple' : 'No cumple'}${x.anio === 2017 ? ' (provisional)' : ''}`}))), '', leyenda([['Cumple', VE], ['No cumple', RO]]))}</div>
   <div class="fila">${carta(5, 'Promedio mensual por periodo de gestión', 'Millones de USD. Se compara el promedio porque los periodos duran distinto; el primero tiene solo cinco meses e incluye abril, que suele ser alto', w => horizontales(w, {titulo: 'Promedio mensual por periodo', filas: per, fmt: F[1].format, L: 140}))}
@@ -150,7 +150,7 @@ const PAG = {
   return `<h2>Análisis territorial y sectorial, ${E.anio}</h2><div class="kpis">
     ${kpi('Primera provincia', esc(D.prov[ord[0].k]), pc(ord[0].v / tp) + ' del total nacional')}
     ${kpi('Tres primeras provincias', pc(suma(ord.slice(0,3).map(o => o.v)) / tp), 'del total nacional')}
-    ${kpi('Concentración geográfica', F[2].format(hhi), 'Índice Herfindahl: 0,04 (repartido) a 1')}
+    ${kpi('Concentración geográfica', nf(3).format(hhi), 'Índice HHI: 0,042 (repartido) a 1')}
     ${kpi('Costa', pc(reg.Costa / tp), 'del total nacional')}${kpi('Sierra', pc(reg.Sierra / tp), 'del total nacional')}${kpi('Amazonía', pc(reg['Amazonía'] / tp), 'del total nacional')}</div>
   <div class="fila">${carta(6, 'Recaudación por provincia', `Millones de USD, ${E.imp >= 0 ? D.imp[E.imp] : 'todos los impuestos'}. Haz clic en una provincia para filtrar`, w => horizontales(w, {titulo: 'Recaudación por provincia', filas: filP, fmt: F[1].format, sel: E.prov, clic: 'prov', L: 225}))}
   ${carta(6, 'Recaudación por sección CIIU', 'Millones de USD, ' + esc(ambito()), w => horizontales(w, {titulo: 'Recaudación por sección CIIU', filas: filS, fmt: F[1].format, L: 200}))}</div>
